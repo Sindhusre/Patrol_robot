@@ -1,0 +1,13 @@
+#Goal
+Float64 x
+Float64 y
+Float64 z
+---
+#Result
+Float64 distance
+bool status
+---
+#Feedback
+Float32 distance_cover
+
+
