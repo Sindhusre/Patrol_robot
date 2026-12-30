@@ -8,6 +8,6 @@ Float64 distance
 bool status
 ---
 #Feedback
-Float32 distance_cover
+Double distance_cover;
 
 
