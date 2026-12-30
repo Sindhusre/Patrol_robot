@@ -41,6 +41,9 @@ class Bignode: rclcpp::Node {
       double dy=goal.y-current_pose.y;
       double s=std::sqrt(dx*dx+dy*dy);
       double angle=std::atan(dy,dx);
+      rclcpp::Rate loop_rate(10);   
+       while(distance_cover>0.1 && rclpp::OK()){
+
       double  X=goal.x-msg.x;
       double Y=goal.y-msg.y;
       double t=std::sqrt( X*X+Y*Y);
@@ -50,12 +53,13 @@ class Bignode: rclcpp::Node {
     goal_handle->publish_feedback(feedback);
     RCLCPP_INFO(this->logger(),"teh goal position is %.2f,%.2f, and teh current ditsnce coverd is %.2f",goal->x,goal->y,feedback->distance_cover);
     // final result block
-    if(rclcpp::OK() && distance_cover>0.1){
+    if(rclcpp::OK()){
       reuslt->status =true;
       result->distance  =s;
       goal_handle->succeed(result);
       RCLCPP_INFO(this->get_logger(),"tehj final result is %.2f",s);
-    }
+    }}
+    loop_rate.sleep();
 
 
     }
